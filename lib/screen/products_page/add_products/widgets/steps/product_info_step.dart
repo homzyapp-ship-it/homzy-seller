@@ -24,7 +24,6 @@ class _ProductInfoStepState extends State<ProductInfoStep> {
   final TextEditingController _madeInController = TextEditingController();
   final FocusNode _hsnFocus = FocusNode();
 
-  String? _selectedIndicator;
   int? _selectedBrandId;
   int _basePrepTime = 20;
 
@@ -38,7 +37,6 @@ class _ProductInfoStepState extends State<ProductInfoStep> {
     final productData = context.read<AddProductBloc>().state.productData;
     _hsnController.text = productData.hsnCode ?? "";
     _madeInController.text = productData.madeIn ?? "";
-    _selectedIndicator = productData.indicator;
     _selectedBrandId = productData.brandId;
     _brandController.text = productData.brandName ?? "";
     _basePrepTime = productData.prepTime;
@@ -222,7 +220,6 @@ class _ProductInfoStepState extends State<ProductInfoStep> {
           brandName: _brandController.text,
           madeIn: _madeInController.text,
           hsnCode: _hsnController.text,
-          indicator: _selectedIndicator,
           prepTime: _basePrepTime,
           customFields: customFieldsData,
         ),
@@ -273,32 +270,7 @@ class _ProductInfoStepState extends State<ProductInfoStep> {
           controller: _hsnController,
           onChanged: (v) => _updateBloc(),
         ),
-        const SizedBox(height: 20),
 
-        CustomDropdown<String>(
-          label: AppLocalizations.of(context)!.indicator,
-          isRequired: false,
-          hint: AppLocalizations.of(context)!.selectIndicator,
-          value: _selectedIndicator,
-          items: [
-            CustomDropdownItem(
-              label: AppLocalizations.of(context)!.none,
-              value: '',
-            ),
-            CustomDropdownItem(
-              label: AppLocalizations.of(context)!.veg,
-              value: "veg",
-            ),
-            CustomDropdownItem(
-              label: AppLocalizations.of(context)!.nonVeg,
-              value: "non-veg",
-            ),
-          ],
-          onChanged: (val) {
-            setState(() => _selectedIndicator = val);
-            _updateBloc();
-          },
-        ),
         const SizedBox(height: 20),
         _buildBasePrepTime(context.screenType),
         const SizedBox(height: 30),

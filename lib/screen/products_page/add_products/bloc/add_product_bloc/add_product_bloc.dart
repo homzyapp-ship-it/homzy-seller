@@ -53,7 +53,6 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
     data.madeIn = p.madeIn;
     data.title = p.title;
     data.hsnCode = p.hsnCode;
-    data.indicator = p.indicator;
     data.prepTime = p.prepTime ?? 20;
     data.isReturnable = p.isReturnable;
     data.returnableDays = p.returnableDays ?? 0;

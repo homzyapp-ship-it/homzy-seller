@@ -12,7 +12,6 @@ class AddProductRepo {
     try {
       final Map<String, dynamic> fields = {
         "title": productData.title,
-        "indicator": productData.indicator,
         "made_in": productData.madeIn,
         "hsn_code": productData.hsnCode,
         // "brand_id": productData.brandId,

@@ -143,7 +143,6 @@ class ProductData {
   String? madeIn;
   String? title;
   String? hsnCode;
-  String? indicator;
   int prepTime = 20;
   bool isReturnable = false;
   int returnableDays = 0;
@@ -186,7 +185,6 @@ class ProductData {
     String? madeIn,
     String? title,
     String? hsnCode,
-    String? indicator,
     int? prepTime,
     bool? isReturnable,
     int? returnableDays,
@@ -230,7 +228,6 @@ class ProductData {
     newData.madeIn = madeIn ?? this.madeIn;
     newData.title = title ?? this.title;
     newData.hsnCode = hsnCode ?? this.hsnCode;
-    newData.indicator = indicator ?? this.indicator;
     newData.prepTime = prepTime ?? this.prepTime;
     newData.isReturnable = isReturnable ?? this.isReturnable;
     newData.returnableDays = returnableDays ?? this.returnableDays;
